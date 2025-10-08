@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رستوران لاکچری T-1234</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background: #0F1C30;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37, #FFD700, #F5F5DC);
+        }
+        .food-card {
+            transition: all 0.3s ease;
+        }
+        .food-card:hover {
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body class="bg-dark-navy text-cream">
+    <!-- نوار导航 -->
+    <nav class="glass-effect fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gold">رستوران T-1234</h1>
+            <div class="space-x-4">
+                <button onclick="showSection('menu')" class="text-cream hover:text-gold transition">منو</button>
+                <button onclick="showSection('my-orders')" class="text-cream hover:text-gold transition">سفارش‌های من</button>
+                <button onclick="showSection('admin-login')" class="bg-burgundy px-4 py-2 rounded-lg text-cream hover:bg-gold hover:text-dark-navy transition">ورود مدیر</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- بخش اصلی -->
+    <main class="pt-20">
+        <!-- صفحه اصلی -->
+        <section id="home" class="min-h-screen flex items-center justify-center">
+            <div class="text-center">
+                <h2 class="text-6xl font-bold text-gold mb-4">به رستوران لاکچری T-1234 خوش آمدید</h2>
+                <p class="text-2xl text-cream mb-8">تجربه‌ای متفاوت از طعم‌های بی‌نظیر</p>
+                <button onclick="showSection('menu')" class="gold-gradient px-8 py-4 rounded-full text-dark-navy font-bold text-xl hover:shadow-2xl transition">
+                    مشاهده منو
+                </button>
+            </div>
+        </section>
+
+        <!-- منو -->
+        <section id="menu" class="min-h-screen hidden p-8">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-gold text-center mb-8">منوی رستوران</h2>
+                
+                <!-- فیلتر دسته‌ها -->
+                <div class="flex justify-center gap-4 mb-8">
+                    <button class="filter-btn active bg-gold text-dark-navy px-4 py-2 rounded-lg" data-category="all">همه</button>
+                    <button class="filter-btn bg-burgundy text-cream px-4 py-2 rounded-lg" data-category="main">غذای اصلی</button>
+                    <button class="filter-btn bg-burgundy text-cream px-4 py-2 rounded-lg" data-category="appetizer">پیش غذا</button>
+                    <button class="filter-btn bg-burgundy text-cream px-4 py-2 rounded-lg" data-category="dessert">دسر</button>
+                </div>
+
+                <!-- لیست غذاها -->
+                <div id="food-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- غذاها اینجا نمایش داده می‌شوند -->
+                </div>
+
+                <!-- سبد خرید -->
+                <div id="cart" class="fixed bottom-4 left-4 glass-effect p-4 rounded-lg hidden">
+                    <h3 class="text-gold font-bold mb-2">سبد خرید</h3>
+                    <div id="cart-items"></div>
+                    <button onclick="showCheckout()" class="bg-gold text-dark-navy px-4 py-2 rounded-lg mt-2">تکمیل سفارش</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحه تسویه حساب -->
+        <section id="checkout" class="min-h-screen hidden p-8">
+            <div class="container mx-auto max-w-2xl">
+                <h2 class="text-4xl font-bold text-gold text-center mb-8">تکمیل سفارش</h2>
+                
+                <div class="glass-effect p-6 rounded-lg mb-6">
+                    <h3 class="text-2xl text-gold mb-4">مشخصات سفارش</h3>
+                    <div id="order-summary"></div>
+                </div>
+
+                <div class="glass-effect p-6 rounded-lg">
+                    <h3 class="text-2xl text-gold mb-4">نوع سفارش</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center">
+                            <input type="radio" name="orderType" value="personal" checked class="ml-2">
+                            <span>سفارش شخصی</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="orderType" value="company" class="ml-2">
+                            <span>سفارش شرکتی</span>
+                        </label>
+                    </div>
+
+                    <!-- اطلاعات شرکت -->
+                    <div id="company-info" class="mt-4 hidden">
+                        <input type="text" id="company-code" placeholder="کد شرکت" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold mb-2">
+                        <input type="text" id="manager-phone" placeholder="شماره مدیر" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold">
+                    </div>
+
+                    <button onclick="submitOrder()" class="w-full bg-gold text-dark-navy py-3 rounded-lg font-bold mt-6 hover:bg-yellow-400 transition">
+                        ثبت سفارش و پرداخت
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- سفارش‌های من -->
+        <section id="my-orders" class="min-h-screen hidden p-8">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-gold text-center mb-8">سفارش‌های من</h2>
+                <div id="orders-list" class="space-y-4">
+                    <!-- سفارش‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ورود مدیر -->
+        <section id="admin-login" class="min-h-screen hidden p-8">
+            <div class="container mx-auto max-w-md">
+                <div class="glass-effect p-8 rounded-lg">
+                    <h2 class="text-3xl font-bold text-gold text-center mb-6">ورود مدیر</h2>
+                    <input type="password" id="admin-code" placeholder="کد دسترسی" class="w-full p-3 rounded bg-dark-navy text-cream border border-gold mb-4">
+                    <button onclick="adminLogin()" class="w-full bg-gold text-dark-navy py-3 rounded-lg font-bold hover:bg-yellow-400 transition">
+                        ورود به پنل مدیریت
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- پنل مدیریت -->
+        <section id="admin-panel" class="min-h-screen hidden p-8">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-bold text-gold text-center mb-8">پنل مدیریت</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- افزودن غذا -->
+                    <div class="glass-effect p-6 rounded-lg">
+                        <h3 class="text-2xl text-gold mb-4">افزودن غذا</h3>
+                        <input type="text" id="food-name" placeholder="نام غذا" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold mb-2">
+                        <textarea id="food-desc" placeholder="توضیحات" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold mb-2"></textarea>
+                        <input type="number" id="food-price" placeholder="قیمت (تومان)" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold mb-2">
+                        <input type="text" id="food-category" placeholder="دسته‌بندی" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold mb-2">
+                        <input type="file" id="food-image" class="w-full mb-4">
+                        <button onclick="addFood()" class="w-full bg-gold text-dark-navy py-2 rounded-lg">افزودن غذا</button>
+                    </div>
+
+                    <!-- مدیریت سفارش‌ها -->
+                    <div class="glass-effect p-6 rounded-lg">
+                        <h3 class="text-2xl text-gold mb-4">سفارش‌های در انتظار</h3>
+                        <div id="pending-orders" class="space-y-4">
+                            <!-- سفارش‌های pending اینجا نمایش داده می‌شوند -->
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات -->
+                    <div class="glass-effect p-6 rounded-lg">
+                        <h3 class="text-2xl text-gold mb-4">تنظیمات رستوران</h3>
+                        <input type="text" id="restaurant-location" placeholder="آدرس رستوران" class="w-full p-2 rounded bg-dark-navy text-cream border border-gold mb-4">
+                        <button onclick="saveLocation()" class="w-full bg-gold text-dark-navy py-2 rounded-lg">ذخیره آدرس</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
